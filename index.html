@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Incorporation Details</title>
+<style>
+  :root { --brand:#1a3d6d; --bg:#f5f7fa; --border:#d0d7e2; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+         background:var(--bg); margin:0; padding:24px 12px; color:#222; }
+  .wrap { max-width:760px; margin:0 auto; background:#fff; border-radius:10px;
+          padding:28px 24px; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  h1 { font-size:1.35rem; color:var(--brand); margin:0 0 4px; }
+  .sub { font-size:.85rem; color:#666; margin:0 0 22px; }
+  fieldset { border:1px solid var(--border); border-radius:8px; padding:16px 16px 8px;
+             margin:0 0 18px; }
+  legend { font-weight:600; color:var(--brand); font-size:.95rem; padding:0 6px; }
+  label { display:block; font-size:.85rem; font-weight:600; margin:12px 0 4px; }
+  input[type=text], input[type=email], input[type=tel], textarea, select {
+    width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:6px;
+    font-size:.92rem; font-family:inherit; background:#fff; }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid #7aa7e0; border-color:#7aa7e0; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1 1 200px; }
+  .hint { font-size:.78rem; color:#777; margin-top:3px; }
+  .block { border:1px dashed var(--border); border-radius:8px; padding:12px;
+           margin:10px 0; background:#fafbfd; }
+  .block h3 { font-size:.9rem; margin:0 0 6px; color:#333; }
+  .repeat-btn { background:none; border:1px solid var(--brand); color:var(--brand);
+                border-radius:6px; padding:7px 14px; font-size:.85rem; cursor:pointer;
+                margin:6px 0 2px; }
+  .repeat-btn:hover { background:var(--brand); color:#fff; }
+  .remove-btn { background:none; border:none; color:#b33; font-size:.8rem;
+                cursor:pointer; float:right; }
+  .submit { width:100%; background:var(--brand); color:#fff; border:none;
+            padding:13px; border-radius:8px; font-size:1rem; font-weight:600;
+            cursor:pointer; margin-top:8px; }
+  .submit:hover { background:#14305a; }
+  .privacy { font-size:.78rem; color:#666; background:#f0f4f9; border-radius:6px;
+             padding:10px 12px; margin-top:16px; line-height:1.5; }
+  .req { color:#c00; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Company Incorporation Details</h1>
+  <p class="sub">Please complete all fields marked <span class="req">*</span>.</p>
+
+  <!-- Change action to your Formspree / FormSubmit / Apps Script endpoint -->
+  <form action="https://formspree.io/f/YOUR_ENDPOINT" method="POST">
+
+    <!-- 1. Company Name -->
+    <fieldset>
+      <legend>1. Company Name</legend>
+      <div class="row">
+        <div>
+          <label>English Company Name <span class="req">*</span></label>
+          <input type="text" name="company_name_en" required>
+        </div>
+        <div>
+          <label>Chinese Company Name <span class="req">*</span></label>
+          <input type="text" name="company_name_cn" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2. Registered Office -->
+    <fieldset>
+      <legend>2. Registered Office in Hong Kong</legend>
+      <label>Address <span class="req">*</span></label>
+      <textarea name="registered_office" required
+        placeholder="Full address including flat, floor, building, street, district"></textarea>
+    </fieldset>
+
+    <!-- 3. Company Secretary -->
+    <fieldset>
+      <legend>3. Company Secretary</legend>
+      <div class="row">
+        <div>
+          <label>Chinese Name <span class="req">*</span></label>
+          <input type="text" name="secretary_name_cn" required>
+        </div>
+        <div>
+          <label>English Name <span class="req">*</span></label>
+          <input type="text" name="secretary_name_en" required>
+        </div>
+      </div>
+      <label>HK Correspondence Address <span class="req">*</span></label>
+      <textarea name="secretary_address" required></textarea>
+      <label>HK Identity Card Number <span class="req">*</span></label>
+      <input type="text" name="secretary_hkid" required placeholder="e.g. A123456(7)">
+    </fieldset>
+
+    <!-- 4. Directors -->
+    <fieldset>
+      <legend>4. Director (Natural Person)</legend>
+      <div id="directors"></div>
+      <button type="button" class="repeat-btn" onclick="addDirector()">+ Add another director</button>
+    </fieldset>
+
+    <!-- 5. Founder Members -->
+    <fieldset>
+      <legend>5. Founder Members</legend>
+      <div id="members"></div>
+      <button type="button" class="repeat-btn" onclick="addMember()">+ Add another member</button>
+    </fieldset>
+
+    <!-- 6. Nature of Business (optional, not in original form) -->
+    <fieldset>
+      <legend>6. Nature of Business</legend>
+      <label>Proposed Business Nature</label>
+      <input type="text" name="business_nature" placeholder="e.g. Trading, consulting, e-commerce">
+    </fieldset>
+
+    <!-- Contact -->
+    <fieldset>
+      <legend>Contact for Follow-up</legend>
+      <div class="row">
+        <div>
+          <label>Your Name <span class="req">*</span></label>
+          <input type="text" name="contact_name" required>
+        </div>
+        <div>
+          <label>Email <span class="req">*</span></label>
+          <input type="email" name="contact_email" required>
+        </div>
+      </div>
+      <label>Phone / WhatsApp</label>
+      <input type="tel" name="contact_phone">
+    </fieldset>
+
+    <button type="submit" class="submit">Submit Incorporation Details</button>
+
+    <div class="privacy">
+      <strong>Privacy notice:</strong> The information collected in this form, including
+      identity card numbers and residential addresses, will be used solely for company
+      incorporation purposes and handled in accordance with the Personal Data (Privacy)
+      Ordinance (Cap. 486) of Hong Kong. Please do not submit this form if you do not
+      consent to this use.
+    </div>
+  </form>
+</div>
+
+<script>
+  let dCount = 0, mCount = 0;
+
+  function addDirector() {
+    dCount++;
+    const n = dCount;
+    const div = document.createElement('div');
+    div.className = 'block';
+    div.id = 'director-' + n;
+    div.innerHTML = `
+      <button type="button" class="remove-btn" onclick="removeBlock('director-${n}')">Remove</button>
+      <h3>Director ${n}</h3>
+      <div class="row">
+        <div>
+          <label>Chinese Name <span class="req">*</span></label>
+          <input type="text" name="director_${n}_name_cn" required>
+        </div>
+        <div>
+          <label>English Name <span class="req">*</span></label>
+          <input type="text" name="director_${n}_name_en" required>
+        </div>
+      </div>
+      <label>Residential Address <span class="req">*</span></label>
+      <textarea name="director_${n}_address" required></textarea>
+      <div class="row">
+        <div>
+          <label>China ID Card No.</label>
+          <input type="text" name="director_${n}_cnid">
+        </div>
+        <div>
+          <label>HK Identity Card No.</label>
+          <input type="text" name="director_${n}_hkid" placeholder="e.g. A123456(7)">
+        </div>
+      </div>`;
+    document.getElementById('directors').appendChild(div);
+  }
+
+  function addMember() {
+    mCount++;
+    const n = mCount;
+    const div = document.createElement('div');
+    div.className = 'block';
+    div.id = 'member-' + n;
+    div.innerHTML = `
+      <button type="button" class="remove-btn" onclick="removeBlock('member-${n}')">Remove</button>
+      <h3>Founder Member ${n}</h3>
+      <div class="row">
+        <div>
+          <label>Chinese Name <span class="req">*</span></label>
+          <input type="text" name="member_${n}_name_cn" required>
+        </div>
+        <div>
+          <label>English Name <span class="req">*</span></label>
+          <input type="text" name="member_${n}_name_en" required>
+        </div>
+      </div>
+      <label>Address <span class="req">*</span></label>
+      <textarea name="member_${n}_address" required></textarea>
+      <div class="row">
+        <div>
+          <label>Class of Shares</label>
+          <select name="member_${n}_share_class">
+            <option value="Ordinary">Ordinary</option>
+            <option value="Preference">Preference</option>
+          </select>
+        </div>
+        <div>
+          <label>Total Number of Shares <span class="req">*</span></label>
+          <input type="number" name="member_${n}_shares" min="1" required>
+        </div>
+        <div>
+          <label>Total Amount (HKD) <span class="req">*</span></label>
+          <input type="number" name="member_${n}_amount" min="0" step="0.01" required>
+        </div>
+      </div>`;
+    document.getElementById('members').appendChild(div);
+  }
+
+  function removeBlock(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  }
+
+  // Start with one director and one member
+  addDirector();
+  addMember();
+</script>
+</body>
+</html>
